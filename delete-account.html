@@ -272,24 +272,24 @@
         <!-- Verification 1 of 3 -->
         <div id="verify-step-1">
             <div class="verify-box">
-                <div class="verify-title">⚠ Verification 1 of 3: Private Records</div>
-                <p>All your recorded private expenses, incomes, custom categories, monthly budgets, and personal lending records will be permanently erased from your device and cloud storage.</p>
+                <div class="verify-title">⚠ Verification 1 of 3: Financial Records</div>
+                <p>All your recorded expenses, income, custom categories, monthly budgets, lending/borrowing records, settlements, and split-bill entries will be permanently erased from your device and cloud storage. Every record in Tuvi belongs solely to your own account, so this erasure is always complete.</p>
             </div>
             <div class="checkbox-row">
                 <input type="checkbox" id="check-step-1">
-                <label for="check-step-1">I understand all my private financial records will be permanently deleted.</label>
+                <label for="check-step-1">I understand all my financial records will be permanently deleted.</label>
             </div>
         </div>
 
         <!-- Verification 2 of 3 -->
         <div id="verify-step-2" hidden>
             <div class="verify-box">
-                <div class="verify-title">👥 Verification 2 of 3: Shared Ledgers</div>
-                <p>Your access to shared groups and split bills will be terminated. Financial balances will remain preserved for your friends and other participants to avoid data corruption, but your personal identifiers will be removed.</p>
+                <div class="verify-title">👤 Verification 2 of 3: Account Profile</div>
+                <p>Your Tuvi profile document, including your name, email association, and phone association, will be permanently erased from our cloud database.</p>
             </div>
             <div class="checkbox-row">
                 <input type="checkbox" id="check-step-2">
-                <label for="check-step-2">I understand my active access to shared records and split balances will be revoked.</label>
+                <label for="check-step-2">I understand my account profile will be permanently deleted.</label>
             </div>
         </div>
 
@@ -326,10 +326,8 @@
         <p>Questions? Contact <a href="mailto:support.tuvi@gmail.com">support.tuvi@gmail.com</a> and mention this reference.</p>
     </div>
 
-    <h2>What gets deleted, and what's retained</h2>
-    <p><strong>Private records</strong> — expenses, income, budgets, categories, and lend/borrow records that only you can see are permanently deleted.</p>
-    <p><strong>Shared records</strong> — if you've split a bill or shared a loan with someone else, your participation is removed, but the record itself is retained for the remaining participant so their history and balances stay accurate. No new data about you is added after deletion; only what was already recorded (e.g. a past repayment) may remain, consistent with our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>.</p>
-    <p><strong>Settlements</strong> — confirmed repayment history tied to shared records is preserved for the remaining participant so their balances stay correct; it is not restored or altered after your account is deleted.</p>
+    <h2>What gets deleted</h2>
+    <p>Every financial record in Tuvi belongs solely to your own account — expenses, income, budgets, categories, lend/borrow records, settlements, and split-bill entries are all permanently deleted, with nothing retained for anyone else, consistent with our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>.</p>
     <p>If you'd rather request deletion by email instead of this form, contact <a href="mailto:support.tuvi@gmail.com">support.tuvi@gmail.com</a> from the email address associated with your Tuvi account.</p>
 </main>
 
@@ -487,11 +485,13 @@
         }
     });
 
-    // Same collections and the same private/shared split as the Android app's
+    // Same collections and the same straight hard-delete as the Android app's
     // FinanceRepository.deleteAllUserData() — ported here, not reinvented, because Firestore
     // security rules (not the client platform) are what actually enforce safety: a Web SDK
-    // write under this user's own auth token is checked by the exact same rules.
-    const PRIVATE_COLLECTIONS = ['income', 'budgets', 'recurring_expenses', 'categories'];
+    // write under this user's own auth token is checked by the exact same rules. Tuvi is a
+    // private-only app now — every record belongs to exactly one createdByUid for its whole
+    // life, so there is no shared/participant case left to special-case here.
+    const OWNED_COLLECTIONS = ['income', 'budgets', 'recurring_expenses', 'categories', 'expenses', 'transactions', 'settlements'];
     const BATCH_CHUNK_SIZE = 400; // Firestore batch limit is 500; stay under it like the app does.
 
     async function commitChunked(db, actions) {
@@ -505,85 +505,24 @@
     async function deleteAllUserData(uid) {
         const actions = [];
 
-        // 1. Private single-user collections
-        for (const colName of PRIVATE_COLLECTIONS) {
-            const snap = await getDocs(query(collection(db, colName), where('participantIds', 'array-contains', uid)));
+        // 1. Every owned financial collection — straight hard-delete, queried by createdByUid.
+        for (const colName of OWNED_COLLECTIONS) {
+            const snap = await getDocs(query(collection(db, colName), where('createdByUid', '==', uid)));
             snap.forEach(d => actions.push(batch => batch.delete(d.ref)));
         }
 
-        // 2. Expenses (private vs shared split-bill records)
-        const expSnap = await getDocs(query(collection(db, 'expenses'), where('participantIds', 'array-contains', uid)));
-        expSnap.forEach(d => {
-            const exp = d.data();
-            const participantIds = exp.participantIds || [];
-            const remaining = participantIds.filter(p => p !== uid);
-            if (remaining.length === 0 || participantIds.length <= 1) {
-                actions.push(batch => batch.delete(d.ref));
-            } else {
-                actions.push(batch => batch.update(d.ref, { participantIds: remaining, updatedAt: Date.now() }));
-            }
-        });
+        // 2. The private/account subdoc (Phase 1 profile-privacy migration) is NOT deleted by
+        // deleting the parent users/{uid} doc below — Firestore never cascades subcollection
+        // deletes.
+        actions.push(batch => batch.delete(doc(db, 'users', uid, 'private', 'account')));
 
-        // 3. Transactions & linked settlements (private vs shared split)
-        //
-        // Settlements are queried by `participantIds array-contains uid` — the SAME shape as
-        // every other collection here — not by `transactionId == X` per transaction. This
-        // matters because Firestore validates a list/query operation structurally against the
-        // security rule BEFORE running it: the rule requires `auth.uid in participantIds`, and
-        // a query filtered on `transactionId` gives Firestore no way to prove that holds for
-        // every possible match, so it denies the whole query outright — regardless of whether
-        // the actual results would've individually satisfied the rule. This was a real,
-        // confirmed, pre-existing bug (present in the Android app's own deletion code too, not
-        // just this port): any account with settlement history would silently fail partway
-        // through deletion, exactly like the leftover 7 transactions / 12 settlements found in
-        // production. Fetching settlements once, up front, by participantIds avoids it.
-        const txSnap = await getDocs(query(collection(db, 'transactions'), where('participantIds', 'array-contains', uid)));
-        const txFateById = new Map(); // transactionId -> { remove: boolean, remaining: string[] }
-        for (const txDoc of txSnap.docs) {
-            const tx = txDoc.data();
-            const participantIds = tx.participantIds || [];
-            const remaining = participantIds.filter(p => p !== uid);
-            const isShared = participantIds.length > 1;
-            const remove = !isShared || remaining.length === 0;
-            txFateById.set(txDoc.id, { remove, remaining });
-            actions.push(batch => remove
-                ? batch.delete(txDoc.ref)
-                : batch.update(txDoc.ref, { participantIds: remaining, updatedAt: Date.now() }));
-        }
-
-        const settlementSnap = await getDocs(query(collection(db, 'settlements'), where('participantIds', 'array-contains', uid)));
-        settlementSnap.forEach(sDoc => {
-            const s = sDoc.data();
-            const fate = txFateById.get(s.transactionId);
-            if (fate) {
-                // Parent transaction's fate (already decided above) governs this settlement.
-                if (fate.remove) {
-                    actions.push(batch => batch.delete(sDoc.ref));
-                } else {
-                    const sParticipants = s.participantIds || fate.remaining;
-                    const sRemaining = sParticipants.filter(p => p !== uid);
-                    actions.push(batch => batch.update(sDoc.ref, { participantIds: sRemaining, updatedAt: Date.now() }));
-                }
-            } else {
-                // Defensive fallback: a settlement whose parent transaction wasn't in txSnap
-                // (shouldn't normally happen — settlement.participantIds mirrors its parent's).
-                // Decide from the settlement's own participant list alone.
-                const sParticipants = s.participantIds || [];
-                const sRemaining = sParticipants.filter(p => p !== uid);
-                if (sRemaining.length === 0 || sParticipants.length <= 1) {
-                    actions.push(batch => batch.delete(sDoc.ref));
-                } else {
-                    actions.push(batch => batch.update(sDoc.ref, { participantIds: sRemaining, updatedAt: Date.now() }));
-                }
-            }
-        });
-
-        // 4. Primary user profile document
+        // 3. Primary user profile document
         actions.push(batch => batch.delete(doc(db, 'users', uid)));
 
         await commitChunked(db, actions);
 
-        // 5. Email lookup alias (best-effort, same as the app)
+        // 4. Email lookup alias (best-effort, harmless cleanup for any pre-existing alias from
+        // before cross-account lookup was removed; nothing reads this anymore).
         const email = (auth.currentUser?.email || '').toLowerCase().trim();
         if (email) {
             try { await writeBatch(db).delete(doc(db, 'users', 'email_' + email)).commit(); } catch (_) { /* non-fatal */ }

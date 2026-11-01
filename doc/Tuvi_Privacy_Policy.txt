@@ -1,6 +1,6 @@
 Privacy Policy — Tuvi
 
-Last Updated: October 24, 2026
+Last Updated: November 1, 2026
 App: Tuvi — Money Manager
 Package: com.tuvi.moneymanager
 
@@ -8,7 +8,7 @@ Package: com.tuvi.moneymanager
 
 This Privacy Policy explains how Tuvi ("Tuvi", "we", "our", "us", or "the App") collects, uses, stores, and protects information when you use the Tuvi mobile application.
 
-Tuvi is a personal money management and financial tracking application designed to help users record and organize income, expenses, categories, lending and borrowing, repayments, settlements, financial insights, budgets, and shared or split bills.
+Tuvi is a private personal money management and financial tracking application designed to help users record and organize income, expenses, categories, lending and borrowing, repayments, settlements, financial insights, budgets, and split bills. All financial records in Tuvi are private to your own account — Tuvi does not share, synchronize, or grant any other person or account access to your financial data.
 
 By downloading, installing, accessing, or using Tuvi, you acknowledge that you have read and understood the practices described in this Privacy Policy. Where applicable law requires your separate or explicit consent for a specific processing activity, we will seek that consent through the App before carrying it out. If you do not agree with this Policy, please do not use the App.
 
@@ -33,17 +33,17 @@ Tuvi stores financial information that you voluntarily enter into the App. This 
 • Expense categories and monthly budget limits
 • Lending and borrowing transactions, due dates, and notes
 • Repayment and settlement histories
-• Shared or split bill records and participant share amounts
+• Split bill records and each participant's calculated share amount
 
 This information is entered directly by you. Tuvi does not connect to your bank account, credit card, financial institution, or payment provider to automatically scrape or pull financial transactions. Tuvi is not a financial institution, bank, or payment processor.
 
-Contact and Participant Information
+Contact Information
 
-When using shared expenses, lending, borrowing, repayments, or settlement features, you may choose to record a contact's name or phone number, or connect a record with another Tuvi user via their verified Google email or phone number.
+When recording lending, borrowing, repayment, settlement, or split-bill entries, you may choose to type in a contact's name or phone number as a free-text label for that person. This label is for your own reference only — it does not create or require a Tuvi account for that person, is never used to look up or connect to any other Tuvi account, and is visible only to you.
 
 Tuvi does not scan, scrape, or upload your entire contact book. Contact selection is initiated exclusively by you, and only the specific contact details you choose to attach to a financial record are stored.
 
-Tuvi does not sell, rent, or trade contact or participant information with third parties for advertising or marketing purposes.
+Tuvi does not sell, rent, or trade contact information with third parties for advertising or marketing purposes.
 
 Security and Technical Information
 
@@ -71,7 +71,7 @@ Tuvi uses your information exclusively to provide, maintain, and enhance the App
 • Authenticating user accounts and maintaining secure sessions
 • Storing, computing, and organizing your financial records and summaries
 • Calculating debt balances, lending/borrowing totals, and repayment tracking
-• Managing split bills and real-time ledger synchronization between participants
+• Calculating split-bill participant shares within your own private records
 • Generating offline analytics, category breakdowns, monthly financial insights, and a Financial Health Score derived entirely from your own recorded transactions and payment history
 • Protecting account security and verifying user status on launch, including enforcing account suspensions where necessary for security or policy reasons
 
@@ -87,14 +87,9 @@ Tuvi utilizes Google Firebase (Google LLC) as its backend cloud infrastructure p
 
 Google processes this data on behalf of Tuvi as a cloud service provider under strict data protection and security commitments. Tuvi v1.0 contains no third-party advertising SDKs (e.g. AdMob) and no external analytics trackers.
 
-6. Shared Financial Records & Multi-User Ledgers
+6. Private, Single-User Financial Records
 
-Tuvi allows users to voluntarily share ledgers, split bills, and lending/borrowing records with other active Tuvi users.
-
-• Granular Sharing: A financial record is shared only when you explicitly connect a record with another user via their verified email or user identifier.
-• Participant Access: All active participants associated with a shared record can view the transaction amount, date, description note, and settlement repayment history.
-• Privacy Control: You can remove yourself or another participant from a shared record at any time directly within the App; removing a participant revokes that participant's access to the record going forward. This is a per-participant action, not a single toggle that privatizes the record for every remaining participant.
-• Non-Shared Data: Your private income, personal expenses, custom categories, and personal monthly budgets are never shared with other users.
+Every financial record you create in Tuvi — income, expenses, lending and borrowing entries, repayments, settlements, categories, budgets, and split-bill entries — belongs solely to your own authenticated account. No other person or Tuvi account can ever read, modify, or gain access to your financial records, regardless of any contact name or phone number you attach to a Lend/Borrow or split-bill entry. There is no feature in Tuvi that shares, synchronizes, or grants visibility of your financial data to anyone else.
 
 7. Data Retention, Account Deletion & Safety Lock
 
@@ -104,14 +99,13 @@ Tuvi retains your data while your account is active. You have complete control o
 To prevent accidental, unintended, or impulsive account wipes, Tuvi enforces the same mandatory safety lock on both the in-app and web deletion flows:
 1. A 15-second countdown security lock must elapse before the deletion action can be authorized.
 2. A progressive 3-step verification confirmation requires explicit acknowledgment of:
-   • Step 1: Permanent erasure of all private financial records (expenses, income, budgets, categories).
-   • Step 2: Revocation of access to shared ledgers while preserving balance integrity for remaining active friends.
+   • Step 1: Permanent erasure of all financial records (expenses, income, budgets, categories, lending/borrowing entries, settlements).
+   • Step 2: Permanent erasure of your account profile.
    • Step 3: Irrevocable destruction of your Google profile and cloud authentication credentials.
 
 Data Deletion Execution:
 When account deletion is confirmed:
-• Private Records: 100% of your private expenses, income records, monthly budgets, custom categories, and unshared lending records are permanently hard-deleted from our cloud servers and local storage.
-• Shared Records: To prevent accidental financial balance destruction for remaining active participants (such as friends or family who rely on the shared history), your user identifier is removed from the record's active participants list. The financial balance and repayment history remain visible to remaining participants, while your personal account profile is destroyed. If no active participants remain on a shared record, the record and all linked settlements are permanently hard-deleted.
+• Financial Records: 100% of your expenses, income records, monthly budgets, custom categories, lending/borrowing records, and settlements are permanently hard-deleted from our cloud servers and local storage. Because every record belongs solely to your own account, there is no other party's access to preserve or revoke — deletion is immediate and complete.
 • User Profile: Your user profile documents (including your account UID, email association, and phone association) are permanently hard-deleted from Cloud Firestore.
 • Firebase Authentication: Your Firebase Authentication user account is permanently deleted.
 • Client Cache: Local SharedPreferences, cached data, and security PINs are completely wiped on your device, and the app resets to the initial onboarding screen.
@@ -135,7 +129,7 @@ Depending on your jurisdiction, you have the right to:
 
 We implement rigorous administrative, technical, and physical security measures to safeguard your information:
 • All network communications are encrypted using Transport Layer Security (TLS/HTTPS).
-• Cloud Firestore security rules enforce strict authentication checks so only verified participants can read or modify authorized records.
+• Cloud Firestore security rules enforce strict authentication checks so only your own authenticated account can ever read or modify your records.
 • Optional client-side security measures (App Lock PIN, Biometric Unlock, and Privacy Hide Amounts) protect your data on physical devices.
 
 12. Changes to This Privacy Policy
