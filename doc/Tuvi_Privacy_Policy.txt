@@ -1,6 +1,6 @@
 Privacy Policy — Tuvi
 
-Last Updated: November 12, 2026
+Last Updated: November 13, 2026
 App: Tuvi — Money Manager
 Package: com.tuvi.moneymanager
 
@@ -56,7 +56,7 @@ Biometric authentication is handled entirely by your device's operating system v
 
 Notifications and Reminders
 
-Tuvi can show notifications on your device, including a daily reminder to record your expenses and alerts for upcoming or overdue lending and borrowing due dates, and budget alerts. These are created and scheduled on your device using Android's notification and alarm features. To work when the App is closed or after your device restarts, Tuvi uses Android's alarm scheduling and may receive your device's restart notification so it can reschedule your reminders. To show notifications on Android 13 and later, Tuvi asks for your permission, which you can change at any time in your device settings.
+Tuvi can show notifications on your device, including a daily reminder to record your expenses and alerts for upcoming or overdue lending and borrowing due dates, budget alerts, and a notice when your monthly recurring expenses have been added. These are created and scheduled on your device using Android's notification and alarm features. To work when the App is closed or after your device restarts, Tuvi uses Android's alarm scheduling and may receive your device's restart notification so it can reschedule your reminders. To show notifications on Android 13 and later, Tuvi asks for your permission, which you can change at any time in your device settings.
 
 The daily reminder uses fixed, generic wording and does not include names, amounts, or categories. Notifications about specific due dates and budgets may include a person's name, an amount, or a category name that you entered; where your device is set to hide sensitive content on the lock screen, Tuvi shows only a generic message until you unlock your device. Notification settings (such as the reminder on/off choice, time, and "skip if already logged" option) and scheduled alerts are stored only on your device, are not sent to us or to any third party, and are removed when you sign out, delete your account, or uninstall the App. You can turn the daily reminder off in Settings or block notifications in your device settings at any time.
 
@@ -80,6 +80,7 @@ Tuvi uses your information exclusively to provide, maintain, and enhance the App
 • Calculating split-bill participant shares within your own private records
 • Generating offline analytics, category breakdowns, monthly financial insights, and a Financial Health Score derived entirely from your own recorded transactions and payment history
 • Delivering the notifications and reminders you have enabled, scheduled locally on your device
+• Automatically adding the monthly recurring expenses you set up to your own records on the 1st of each month
 • Protecting account security and verifying user status on launch, including enforcing account suspensions where necessary for security or policy reasons
 
 Tuvi does not use your personal, transaction, or financial data for targeted advertising or user profiling.
