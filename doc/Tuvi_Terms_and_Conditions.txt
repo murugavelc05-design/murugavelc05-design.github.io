@@ -1,6 +1,6 @@
 Terms & Conditions — Tuvi
 
-Last Updated: November 1, 2026
+Last Updated: November 12, 2026
 App: Tuvi — Money Manager
 Package: com.tuvi.moneymanager
 
@@ -19,6 +19,8 @@ Tuvi is a financial tracking and record-keeping tool only. Tuvi is not a bank, f
 The App does not hold, receive, transfer, process, or facilitate actual funds between users. Any records relating to lending, borrowing, repayments, settlements, expenses, or split bills are informational records created and managed solely by the user who created them.
 
 Any real-world payment or repayment between individuals takes place outside the App using payment methods independently chosen by the users involved.
+
+The App may send optional reminders and alerts, such as a daily reminder to record expenses, due-date alerts for lending and borrowing entries, and budget alerts. You control these in the App's Settings and in your device's notification settings. Reminders are a convenience only: they are informational, are not a substitute for tracking your own due dates and obligations, and are not a demand for, or confirmation of, any payment.
 
 3. Eligibility
 
@@ -107,6 +109,8 @@ To the maximum extent permitted by applicable law, we make no warranties or guar
 Tuvi is designed as a financial tracking and organizational tool. The App does not provide financial, investment, tax, accounting, or legal advice.
 
 You should independently verify important financial information and seek professional advice where appropriate before making significant financial decisions.
+
+Reminders and notifications depend on your device, its operating system, battery and power-saving settings, notification permissions, and the time and time zone settings. We do not guarantee that any reminder or alert will be delivered on time or at all, and we are not responsible for any missed payment, fee, or loss resulting from a delayed, missing, or incorrect reminder.
 
 The App may occasionally be unavailable due to maintenance, software updates, technical issues, service interruptions, third-party service availability, or circumstances outside our reasonable control.
 
