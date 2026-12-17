@@ -1,6 +1,6 @@
 Terms & Conditions — Tuvi
 
-Last Updated: November 13, 2026
+Last Updated: December 17, 2026
 App: Tuvi — Money Manager
 Package: com.tuvi.moneymanager
 
@@ -20,9 +20,9 @@ The App does not hold, receive, transfer, process, or facilitate actual funds be
 
 Any real-world payment or repayment between individuals takes place outside the App using payment methods independently chosen by the users involved.
 
-The App may send optional reminders and alerts, such as a daily reminder to record expenses, due-date alerts for lending and borrowing entries, budget alerts, and a notice when recurring expenses are added. You control these in the App's Settings and in your device's notification settings. Reminders are a convenience only: they are informational, are not a substitute for tracking your own due dates and obligations, and are not a demand for, or confirmation of, any payment.
+The App may send optional reminders and alerts, such as a daily reminder to record expenses, due-date alerts for lending and borrowing entries, budget alerts, and scheduled reminders for recurring expenses and income. You control these in the App's Settings and in your device's notification settings. Reminders are a convenience only: they are informational, are not a substitute for tracking your own due dates and obligations, and are not a demand for, or confirmation of, any payment.
 
-Recurring expenses are monthly. Once you set one up, the App adds it to your own records on the 1st of each month, or the next time you open the App after that date. You are responsible for keeping these rules accurate and for removing any you no longer need. To keep the App simple, the number of budgets and recurring expenses you can have at one time is limited.
+Recurring entries (expenses and income) are monthly. Once you set one up with your chosen day of the month and reminder time, the App notifies you at that scheduled time (or prompts you when you next open the App) so you can confirm, edit the amount, or skip before anything is added to your records. You are responsible for keeping these rules accurate and for removing any you no longer need. To keep the App simple, the number of budgets and recurring expenses you can have at one time is limited.
 
 3. Eligibility
 
