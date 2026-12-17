@@ -95,7 +95,7 @@ Tuvi utilizes Google Firebase (Google LLC) as its backend cloud infrastructure p
 • Firebase Authentication: Secure identity management and user sign-in.
 • Cloud Firestore: Encrypted cloud database for data synchronization and backup.
 
-Google processes this data on behalf of Tuvi as a cloud service provider under strict data protection and security commitments. Tuvi v1.0 contains no third-party advertising SDKs (e.g. AdMob) and no external analytics trackers.
+Google processes this data on behalf of Tuvi as a cloud service provider under strict data protection and security commitments. Tuvi contains no third-party advertising SDKs (e.g. AdMob) and no external analytics trackers.
 
 6. Private, Single-User Financial Records
 
