@@ -103,56 +103,92 @@
                 <path class="net-line mint" d="M 50% 50% Q 80% 60% 75% 55%" />
             </svg>
 
-            <!-- Complete CSS Phone Mockup containing real Tuvi UI representation -->
+            <!-- Complete CSS Phone Mockup matching the real Tuvi Home screen -->
             <div class="css-phone">
                 <div class="phone-ui">
-                    <div class="ui-header">Good evening,<br><strong>Lucy 👋</strong></div>
-                    
-                    <div class="ui-main-balance">
-                        <span class="label">Total Balance</span>
-                        <div class="amount">$ 24,850</div>
-                    </div>
-                    
-                    <div class="ui-split-cards">
-                        <div class="ui-card get">
-                            <span class="label">You'll get</span>
-                            <span class="amount">$ 12,300</span>
-                        </div>
-                        <div class="ui-card owe">
-                            <span class="label">You owe</span>
-                            <span class="amount">$ 5,450</span>
+                    <div class="ui-top-header">
+                        <div class="ui-header">Good evening<br><strong>Lucy</strong></div>
+                        <div class="ui-bell" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                            <span class="ui-bell-dot"></span>
                         </div>
                     </div>
-                    
+
+                    <div class="ui-hero-card">
+                        <div class="ui-hero-top">
+                            <span class="ui-hero-label">Saved this month</span>
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                        <div class="ui-hero-amount-row">
+                            <span class="ui-hero-amount">+$24,850</span>
+                            <span class="ui-trend-pill">&uarr; 12% vs last mo</span>
+                        </div>
+                        <div class="ui-hero-divider"></div>
+                        <div class="ui-hero-metrics">
+                            <div class="ui-metric">
+                                <span class="label">You'll get (Lent)</span>
+                                <span class="amount mint">$12,300</span>
+                            </div>
+                            <div class="ui-metric">
+                                <span class="label">You owe (Borrowed)</span>
+                                <span class="amount coral">$5,450</span>
+                            </div>
+                        </div>
+                        <div class="ui-hero-divider"></div>
+                        <div class="ui-net-row">
+                            <span class="label">Net Position</span>
+                            <span class="value">+$6,850</span>
+                        </div>
+                    </div>
+
+                    <div class="ui-quick-actions">
+                        <div class="ui-qa-tile"><span class="ui-qa-icon mint">+</span><span>Income</span></div>
+                        <div class="ui-qa-tile"><span class="ui-qa-icon coral">&minus;</span><span>Expense</span></div>
+                        <div class="ui-qa-tile"><span class="ui-qa-icon violet">&#9095;</span><span>Split Bill</span></div>
+                        <div class="ui-qa-tile"><span class="ui-qa-icon mint">&#8599;</span><span>Lend</span></div>
+                        <div class="ui-qa-tile"><span class="ui-qa-icon cyan">&#8601;</span><span>Borrow</span></div>
+                    </div>
+
                     <div class="ui-activity">
-                        <div class="ui-activity-title">Recent Activity</div>
-                        
+                        <div class="ui-activity-head">
+                            <span class="ui-activity-title">Recent Activity</span>
+                            <span class="ui-view-all">View all</span>
+                        </div>
+
                         <div class="ui-item">
-                            <div class="ui-avatar">🍽️</div>
+                            <div class="ui-avatar violet">&#9095;</div>
                             <div class="ui-item-info">
                                 <div class="ui-item-name">Dinner with friends</div>
                                 <div class="ui-item-desc">Split bill · 3 people</div>
                             </div>
                             <div class="ui-item-amt neg">-$1,200</div>
                         </div>
-                        
+
                         <div class="ui-item">
-                            <div class="ui-avatar">A</div>
+                            <div class="ui-avatar mint">&#8601;</div>
                             <div class="ui-item-info">
                                 <div class="ui-item-name">Alex</div>
                                 <div class="ui-item-desc">Repaid to you</div>
                             </div>
                             <div class="ui-item-amt pos">+$500</div>
                         </div>
-                        
+
                         <div class="ui-item">
-                            <div class="ui-avatar">🛒</div>
+                            <div class="ui-avatar coral">&minus;</div>
                             <div class="ui-item-info">
                                 <div class="ui-item-name">Amazon</div>
                                 <div class="ui-item-desc">Personal expense</div>
                             </div>
                             <div class="ui-item-amt neg">-$2,450</div>
                         </div>
+                    </div>
+
+                    <div class="ui-bottom-nav">
+                        <div class="ui-nav-pill active">Home</div>
+                        <div class="ui-nav-dot" title="People">People</div>
+                        <div class="ui-nav-dot" title="Activity">Activity</div>
+                        <div class="ui-nav-dot" title="Reports">Reports</div>
+                        <div class="ui-nav-dot" title="Settings">Settings</div>
                     </div>
                 </div>
             </div>
@@ -239,7 +275,7 @@
                     <svg viewBox="0 0 24 24"><use href="#icon-users"></use></svg>
                 </div>
                 <h3>Split Bills</h3>
-                <p>Split expenses with friends, family or groups easily.</p>
+                <p>Split expenses with friends or family easily and track every share.</p>
             </div>
             
             <div class="feature-card">
@@ -247,7 +283,7 @@
                     <svg viewBox="0 0 24 24"><use href="#icon-shield"></use></svg>
                 </div>
                 <h3>Trusted Repayments</h3>
-                <p>Every repayment can be recorded and verified.</p>
+                <p>Record partial or full repayments and share clear summaries via WhatsApp or SMS.</p>
             </div>
         </div>
     </section>
